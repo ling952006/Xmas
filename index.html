@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c32">
+<meta name="description" content="為大學生交換禮物、系上聚會與聖誕派對打造的趣味抽籤轉盤。">
+<title>聖誕節轉盤</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="nav"><span class="brand"><span aria-hidden="true">✦</span> 聖誕節轉盤</span><span class="event">校園聖誕派對</span></div></header>
+<main>
+  <section class="hero">
+    <span class="doodle left" aria-hidden="true">❄</span><span class="doodle right" aria-hidden="true">✧</span>
+    <p class="eyebrow" lang="en">✦ &nbsp; CHRISTMAS PARTY &nbsp; ✦</p>
+    <h1>聖誕節<span>轉盤</span></h1>
+    <p>交換禮物、系上聚會、宿舍派對，今晚抽哪一個？</p>
+  </section>
+  <div class="layout">
+    <section class="stage" aria-labelledby="play-title">
+      <h2 id="play-title" class="sr-only">開始抽籤</h2>
+      <span class="stage-star s1" aria-hidden="true">✦</span><span class="stage-star s2" aria-hidden="true">❄</span>
+      <div class="wheel-frame">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="960" height="960" aria-hidden="true"></canvas>
+        <div class="hub" aria-hidden="true">✦</div>
+      </div>
+      <button id="spin" class="primary" type="button"><span aria-hidden="true">✦</span> 轉動轉盤</button>
+      <p id="result" class="result" role="status" aria-live="polite">轉盤準備好了！</p>
+    </section>
+    <div class="sidebar">
+      <section class="card" aria-labelledby="options-title">
+        <div class="card-head"><span class="icon" aria-hidden="true">🎁</span><div><h2 id="options-title">轉盤選項</h2><p>選一個玩法，或加入自己的點子。</p></div></div>
+        <div class="presets" aria-label="選項範本">
+          <button type="button" data-preset="gifts" aria-pressed="true">交換禮物</button>
+          <button type="button" data-preset="challenges" aria-pressed="false">派對挑戰</button>
+        </div>
+        <ul id="options"></ul>
+        <form id="add-form">
+          <label class="sr-only" for="option">新增選項</label>
+          <input id="option" placeholder="輸入新選項" autocomplete="off" required>
+          <button type="submit" class="add">＋ 新增</button>
+        </form>
+        <p id="feedback" class="feedback" role="status"></p>
+      </section>
+      <section class="card history" aria-labelledby="history-title">
+        <div class="card-head"><span class="icon" aria-hidden="true">⭐</span><div><h2 id="history-title">抽籤紀錄</h2></div><button id="clear" type="button">清空</button></div>
+        <ol id="history"></ol>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>✦ &nbsp; 祝你聖誕快樂！</footer>
+</body>
+</html>
